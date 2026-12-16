@@ -1,6 +1,6 @@
 # Backroad
 
-Motorcycle companion, installed on an iPhone from its web address. Static site, no build step.
+Motorcycle companion, installed on an iPhone or Android phone from its web address. Static site, no build step.
 
 - `index.html`: the whole app (styles, markup, script).
 - `geo.json`: Czech districts (simplified from ČÚZK INSPIRE data, via siwekm/czech-geojson) and the list of famous places.
