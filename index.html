@@ -43,7 +43,7 @@ nav button{flex:1;max-width:110px;display:grid;justify-items:center;gap:3px;padd
 nav button span{display:grid;place-items:center;width:44px;height:28px;border-radius:14px;transition:background .25s,transform .45s var(--sp)}nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] span{background:var(--acc);color:var(--accink);transform:scale(1.06)}
 nav i{position:absolute;top:4px;left:calc(50% + 12px);width:9px;height:9px;border-radius:9px;background:var(--bad);border:2px solid var(--card);box-sizing:content-box}
 /* pieces */
-.card{background:var(--card);border-radius:16px;padding:15px;display:block;width:100%}.card+.card{margin-top:10px}
+.card{background:var(--card);border-radius:16px;padding:15px;display:block;width:100%}.card.row{display:flex}.card+.card{margin-top:10px}
 button.card,.li,.btn,.chip,.qa button,.medal{transition:transform .35s var(--sp),background .2s}button.card:active,.li:active,.btn:active,.chip:active,.qa button:active,.medal:active{transform:scale(.965);transition-duration:.08s}
 .list{background:var(--card);border-radius:16px;overflow:hidden}.li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:58px}.li+.li{border-top:1px solid var(--line)}.li b,.card b{font-weight:600}
 .tile{width:38px;height:38px;border-radius:11px;background:var(--card2);display:grid;place-items:center;flex:none}.tile.hot{background:var(--acc);color:var(--accink)}
@@ -70,7 +70,7 @@ label.f{display:block;margin-top:14px}label.f>span,.lab{display:block;font-size:
 #sbody{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(20px + var(--sb));-webkit-overflow-scrolling:touch}#sbody .card,#sbody .list,#sbody .stats>div{background:var(--card2)}#sbody .tile,#sbody .bar{background:var(--card)}#sbody .tile.hot{background:var(--acc)}#sbody .seg button[aria-pressed=true]{background:var(--card)}
 .stitle{display:flex;align-items:center;gap:10px;margin:2px 0 12px}.stitle h2{margin:0;flex:1;font-size:27px;display:block}.xb{width:38px;height:38px;border-radius:38px;background:var(--card2);display:grid;place-items:center;flex:none}
 /* maps */
-.map{border-radius:16px;overflow:hidden;background:var(--card2);position:relative;isolation:isolate}.leaflet-container{background:var(--mapbg);font:inherit;width:100%;height:100%}.leaflet-tile-pane{filter:var(--mapf)}:root{--mapbg:#dfe6e8;--mapf:saturate(.7)}:root[data-season=winter]{--mapf:saturate(.4) brightness(1.04) hue-rotate(8deg)}:root[data-season=autumn]{--mapf:sepia(.3) saturate(.85)}:root[data-dark="1"]{--mapbg:#141d2b;--mapf:invert(1) hue-rotate(185deg) brightness(.82) contrast(.88) saturate(.5)}
+.map{border-radius:16px;overflow:hidden;background:var(--card2);position:relative;isolation:isolate}.leaflet-container{background:var(--mapbg);font:inherit;width:100%;height:100%}.leaflet-tile-pane{filter:var(--mapf)}:root{--mapbg:#dfe6e8;--mapf:saturate(.7)}:root[data-season=winter]{--mapf:saturate(.4) brightness(1.04) hue-rotate(8deg)}:root[data-season=autumn]{--mapf:sepia(.3) saturate(.85)}:root[data-dark="1"]{--mapbg:#141d2b;--mapf:invert(1) hue-rotate(185deg) brightness(1.15) contrast(.86) saturate(.45) opacity(.72)}
 .leaflet-control-attribution{font-size:10px!important;background:color-mix(in srgb,var(--card) 80%,transparent)!important;color:var(--dim)!important}.leaflet-control-attribution a{color:inherit!important}
 .pin{width:30px;height:30px;border-radius:30px 30px 30px 4px;transform:rotate(-45deg);background:var(--card);border:2px solid var(--line);display:grid;place-items:center;color:var(--dim)}.pin .ic{transform:rotate(45deg);width:15px;height:15px}.pin.on{background:var(--acc);border-color:var(--card);color:var(--accink)}
 .far .pin{width:11px;height:11px;margin:15px 0 0 9px;border-radius:11px;border-width:1.5px}.far .pin .ic{display:none}.far .pin.on{width:14px;height:14px}
@@ -106,7 +106,7 @@ label.f{display:block;margin-top:14px}label.f>span,.lab{display:block;font-size:
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const KEY='backroad',VER='1.0';
+const KEY='backroad',VER='1.1';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const t=(en,cs)=>S.lang==='cs'?cs:en;
